@@ -1,7 +1,27 @@
 /** Public client for the Serqo Search API. Uses the runtime's built-in fetch. */
 
-export type SearchType = 'web' | 'images' | 'videos' | 'news' | 'shopping' | 'forums' | 'books' | 'maps' | 'patents';
+export type SearchType = 'web' | 'images' | 'videos' | 'news';
 export type SearchEngine = 'google' | 'bing';
+export type SearchField =
+  | 'organic'
+  | 'total_results'
+  | 'paa'
+  | 'ai_overview'
+  | 'featured_snippet'
+  | 'knowledge_graph'
+  | 'related_searches'
+  | 'people_also_search_for'
+  | 'short_videos'
+  | 'shopping'
+  | 'local_pack'
+  | 'top_stories'
+  | 'inline_images'
+  | 'discussions'
+  | 'ads'
+  | 'news'
+  | 'images'
+  | 'videos'
+  | 'sitelinks';
 
 /** Parameters accepted by `POST /v1/search`. */
 export interface SearchRequest {
@@ -10,13 +30,24 @@ export interface SearchRequest {
   type?: SearchType;
   gl?: string;
   hl?: string;
-  device?: 'desktop' | 'mobile';
+  /** Only `desktop` is supported; `mobile` returns 422 INVALID_PARAM. */
+  device?: 'desktop';
+  /** Google location refinement (max 256 UTF-8 bytes). */
+  location?: string;
+  /** Pre-encoded Google UULE location token (max 512 characters). */
+  uule?: string;
   start?: number;
+  /** Opaque cursor from `data.pagination.nextCursor`; do not combine with `start`. */
+  cursor?: string;
   safe?: 'off' | 'active';
   tbs?: string;
+  /** Keep only the listed field groups; unknown names return 422 INVALID_PARAM. */
+  fields?: SearchField | SearchField[];
+  /** Google web routing preference; defaults to `auto`. */
+  mode?: 'auto' | 'fast' | 'rich';
 }
 
-export type AutocompleteStrategy = 'normal' | 'alphabet' | 'questions' | 'prepositions' | 'intent' | 'seo_matrix' | 'deep';
+export type AutocompleteStrategy = 'normal' | 'direct' | 'alphabet' | 'questions' | 'prepositions' | 'intent' | 'seo_matrix' | 'deep';
 
 export interface AutocompleteRequest {
   q: string;
