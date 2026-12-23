@@ -236,7 +236,8 @@ export class Serqo {
    * balances, and API limits. The request is free and does not consume credits.
    * Credit usage headers (`X-Credits-Used`, `X-Credits-Remaining`) are sent on
    * search, autocomplete and trends responses; this client returns parsed JSON
-   * only, so read those headers from the raw HTTP response if you need them.
+   * and does not expose response headers, so to read `X-Credits-*` call the API
+   * directly with a raw HTTP client.
    */
   me(): Promise<ApiResponse<AccountData>> {
     return this.request('/v1/me');
