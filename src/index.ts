@@ -107,12 +107,12 @@ export interface EngineCapability {
 /**
  * Account snapshot returned by `GET /v1/me`.
  *
- * `email` and `role` are deprecated fields kept for backward compatibility.
+ * `account` contains only the account ID.
  * `plan` is null when the account has no subscription; `credits.bonus` is
  * present only when unexpired bonus credits remain.
  */
 export interface AccountData {
-  account: { id: string; email: string; role: string };
+  account: { id: string };
   key: { id: string; prefix: string };
   plan: {
     id: string;
