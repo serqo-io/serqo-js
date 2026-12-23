@@ -104,9 +104,49 @@ export interface EngineCapability {
   pagination: string;
 }
 
+/**
+ * Account snapshot returned by `GET /v1/me`.
+ *
+ * `email` and `role` are deprecated fields kept for backward compatibility.
+ * `plan` is null when the account has no subscription; `credits.bonus` is
+ * present only when unexpired bonus credits remain.
+ */
 export interface AccountData {
   account: { id: string; email: string; role: string };
   key: { id: string; prefix: string };
+  plan: {
+    id: string;
+    name: string;
+    /** One of `active`, `canceled`, `past_due`, `expired`. */
+    status: string;
+    /** Next renewal time (UTC) for paid plans with auto-renewal on; null otherwise. */
+    renewsAt: string | null;
+  } | null;
+  credits: {
+    /** Credits you can spend right now: unexpired credits minus active holds. */
+    available: number;
+    /** Credits currently held by in-flight searches. */
+    reserved: number;
+    subscription: {
+      included: number;
+      /** Usage is not attributed to a credit source; null unless the plan includes no credits. */
+      used: number | null;
+      remaining: number;
+      /** Always null today; subscription credits do not expire. */
+      expiresAt: string | null;
+    };
+    purchased: { remaining: number };
+    /** Present only when unexpired bonus credits remain. */
+    bonus?: { remaining: number; expiresAt: string | null };
+  };
+  limits: {
+    /** Effective search rate limit for this key; account-level, shared by keys of the same account. */
+    requestsPerSecond: number;
+    /** Maximum concurrent searches for this account. */
+    maxConcurrency: number;
+  };
+  /** UTC time when this snapshot was generated. */
+  updatedAt: string;
 }
 
 export interface HealthData { status: 'ok' | string }
@@ -191,7 +231,13 @@ export class Serqo {
     return this.request('/v1/engines');
   }
 
-  /** Read the account and key identifiers associated with this API key. */
+  /**
+   * Read the account snapshot associated with this API key: plan, credit
+   * balances, and API limits. The request is free and does not consume credits.
+   * Credit usage headers (`X-Credits-Used`, `X-Credits-Remaining`) are sent on
+   * search, autocomplete and trends responses; this client returns parsed JSON
+   * only, so read those headers from the raw HTTP response if you need them.
+   */
   me(): Promise<ApiResponse<AccountData>> {
     return this.request('/v1/me');
   }
