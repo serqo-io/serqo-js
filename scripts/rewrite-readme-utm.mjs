@@ -19,7 +19,10 @@ if (!source || !medium || !campaign || ![source, medium, campaign].every((value)
   process.exit(1);
 }
 
-/** Replace UTM source/medium/campaign on a single serqo.io URL while preserving path, other params and hash. */
+/**
+ * Replace UTM source/medium/campaign on a single serqo.io URL while preserving path, other params and hash.
+ * README-position utm_content/utm_term are dropped so package attribution is not mixed with README label positions.
+ */
 function rewriteUrl(raw) {
   let parsed;
   try {
@@ -37,6 +40,8 @@ function rewriteUrl(raw) {
   params.set('utm_source', source);
   params.set('utm_medium', medium);
   params.set('utm_campaign', campaign);
+  params.delete('utm_content');
+  params.delete('utm_term');
   return `${base}?${params.toString()}${hash}`;
 }
 
