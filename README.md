@@ -1,8 +1,8 @@
 # Serqo JavaScript & TypeScript SDK
 
-Official JavaScript and TypeScript client for the [Serqo Search API](https://serqo.io). Access real-time Google and Bing SERP data in clean, structured JSON with zero proxy management.
+Official JavaScript and TypeScript client for the [Serqo Search API](https://serqo.io?utm_source=github&utm_medium=readme&utm_campaign=sdk-javascript&utm_content=readme_intro). Access real-time Google and Bing SERP data in clean, structured JSON with zero proxy management.
 
-New accounts get **500 one-time credits** on [serqo.io](https://serqo.io).
+New accounts get **500 one-time credits** on [serqo.io](https://serqo.io?utm_source=github&utm_medium=readme&utm_campaign=sdk-javascript&utm_content=readme_signup).
 
 [![npm](https://img.shields.io/npm/v/serqo-sdk.svg)](https://www.npmjs.com/package/serqo-sdk)
 [![TypeScript](https://img.shields.io/badge/TypeScript-Ready-blue.svg)](https://www.typescriptlang.org/)
@@ -14,7 +14,7 @@ New accounts get **500 one-time credits** on [serqo.io](https://serqo.io).
 
 - **Universal & Lightweight**: Works in Node.js 18+, Bun, Deno, Cloudflare Workers, and modern browser runtimes using native `fetch`.
 - **Full TypeScript Definitions**: Strongly-typed request parameters, response envelopes, pagination metadata, and error codes.
-- **Drop-in SerpApi Alternative**: Real-time search results with live latency published on [serqo.io/benchmarks](https://serqo.io/benchmarks), monthly plans from $9, and one-time credit packs; see [pricing](https://serqo.io/pricing).
+- **Drop-in SerpApi Alternative**: Real-time search results with live latency published on [serqo.io/benchmarks](https://serqo.io/benchmarks?utm_source=github&utm_medium=readme&utm_campaign=sdk-javascript&utm_content=readme_benchmarks), monthly plans from $9, and one-time credit packs; see [pricing](https://serqo.io/pricing?utm_source=github&utm_medium=readme&utm_campaign=sdk-javascript&utm_content=readme_pricing).
 - **AI Agent Ready**: Easily wrapped as tools in LangChain.js, LlamaIndex, or the Vercel AI SDK.
 - **Multi-Round Autocomplete**: Real-time search suggestions with A-Z alphabet soup and question keyword expansion. Supported `strategy` values: `normal`, `direct`, `alphabet`, `questions`, `prepositions`, `intent`, `seo_matrix`, and `deep`.
 
@@ -156,10 +156,10 @@ try {
 
 ## Documentation & Support
 
-- **Web Documentation**: [https://serqo.io/docs](https://serqo.io/docs)
+- **Web Documentation**: [https://serqo.io/docs](https://serqo.io/docs?utm_source=github&utm_medium=readme&utm_campaign=sdk-javascript&utm_content=readme_docs)
 - **API Reference**: [API.md](API.md)
-- **Interactive Playground**: [https://serqo.io/console/playground](https://serqo.io/console/playground)
-- **Pricing**: [https://serqo.io/pricing](https://serqo.io/pricing)
-- **Live API Benchmarks**: [https://serqo.io/benchmarks](https://serqo.io/benchmarks)
-- **Get API Key (500 one-time credits)**: [https://serqo.io/signin?mode=signup&next=%2Fconsole%2Fkeys](https://serqo.io/signin?mode=signup&next=%2Fconsole%2Fkeys)
+- **Interactive Playground**: [https://serqo.io/console/playground](https://serqo.io/console/playground?utm_source=github&utm_medium=readme&utm_campaign=sdk-javascript&utm_content=readme_playground)
+- **Pricing**: [https://serqo.io/pricing](https://serqo.io/pricing?utm_source=github&utm_medium=readme&utm_campaign=sdk-javascript&utm_content=readme_pricing)
+- **Live API Benchmarks**: [https://serqo.io/benchmarks](https://serqo.io/benchmarks?utm_source=github&utm_medium=readme&utm_campaign=sdk-javascript&utm_content=readme_benchmarks)
+- **Get API Key (500 one-time credits)**: [https://serqo.io/signin?mode=signup&next=%2Fconsole%2Fkeys](https://serqo.io/signin?mode=signup&next=%2Fconsole%2Fkeys&utm_source=github&utm_medium=readme&utm_campaign=sdk-javascript&utm_content=readme_signup)
 - **License**: MIT

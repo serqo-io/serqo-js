@@ -38,4 +38,9 @@ jobs:
           TAG_VERSION="${GITHUB_REF_NAME#v}"
           test "$TAG_VERSION" = "$PACKAGE_VERSION"
 
+      # The npm package page renders README.md, so rewrite serqo.io links from the GitHub source
+      # attribution to npm attribution in this throwaway checkout before packing.
+      - name: Use npm attribution in the packaged README
+        run: node scripts/rewrite-readme-utm.mjs npm package sdk-javascript
+
       - run: npm publish
